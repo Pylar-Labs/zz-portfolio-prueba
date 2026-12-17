@@ -21,7 +21,7 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo qu
 - `test:schema` tiene un test de pares de ~37 s: no correrlo en paralelo con typecheck (falla por tiempo).
 
 ## Próximos pasos
-- Persona: revisar aspecto (capturas del verifier); remoto/push solo si lo pide. Instalar gitleaks (`winget install Gitleaks.Gitleaks`) para escanear secretos antes de commitear.
+- Commit e3ae751 (master): arreglos menores — footer `pb-24` para que el WhatsApp flotante no tape el final, fixtures «Sobre mí/About me/Sobre mim», borrado icon.tsx, `autocomplete` en Contact. Verde: test:schema 833/0, typecheck 14/0, builds + check-dist (demo, min, max, price, stats). Sin escaneo gitleaks (aún no estaba en PATH).
+- Pendiente: ver en Chrome a 375 px (el flotante aún puede tapar a mitad de scroll, normal en botones flotantes); `lucide-react` quizá sin uso (decide la persona); `docs/design.md` vía `/design` si la persona quiere; push/remoto solo si lo pide.
 - guard.mjs bloquea `git add` y `git commit` en la misma llamada: separarlos.
-- Bajos conocidos: el botón flotante de WhatsApp tapa a ratos un «Ver más» a 375 px; aviso de autocomplete del formulario (heredado); fixtures price/stats aún con «Quiénes somos»; `src/components/ui/icon.tsx` sin uso; no hay `docs/design.md`.
-- Pendientes manuales: `CONTEXT7_API_KEY`.
+- La persona tiene `CONTEXT7_API_KEY` puesta y gitleaks instalándose (dic-2026).
