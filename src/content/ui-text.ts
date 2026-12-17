@@ -17,7 +17,7 @@ export const UI_TEXT = {
       products: "Proyectos",
       contact: "Contacto",
     },
-    aria: { openMenu: "Abrir menú", whatsapp: "Contactar por WhatsApp" },
+    aria: { openMenu: "Abrir menú", closeMenu: "Cerrar menú", whatsapp: "Contactar por WhatsApp" },
     footer: { rights: "Todos los derechos reservados." },
     form: {
       title: "Escribime un mensaje",
@@ -48,7 +48,7 @@ export const UI_TEXT = {
       products: "Projects",
       contact: "Contact",
     },
-    aria: { openMenu: "Open menu", whatsapp: "Contact me on WhatsApp" },
+    aria: { openMenu: "Open menu", closeMenu: "Close menu", whatsapp: "Contact me on WhatsApp" },
     footer: { rights: "All rights reserved." },
     form: {
       title: "Send me a message",
@@ -79,7 +79,7 @@ export const UI_TEXT = {
       products: "Projetos",
       contact: "Contato",
     },
-    aria: { openMenu: "Abrir menu", whatsapp: "Fale comigo pelo WhatsApp" },
+    aria: { openMenu: "Abrir menu", closeMenu: "Fechar menu", whatsapp: "Fale comigo pelo WhatsApp" },
     footer: { rights: "Todos os direitos reservados." },
     form: {
       title: "Envie uma mensagem",

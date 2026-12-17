@@ -1,2 +1,24 @@
 @import "tailwindcss";
+@import "./fonts.css";
 @import "./theme.css";
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+}

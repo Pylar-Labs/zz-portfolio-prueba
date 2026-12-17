@@ -43,7 +43,7 @@ const placeholders = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1])
 // Los textos que la interfaz traía escritos en español antes de la spec 004. No deben cambiar.
 const ES_BASELINE = {
   nav: { home: "Inicio", about: "Sobre mí", products: "Proyectos", contact: "Contacto" },
-  aria: { openMenu: "Abrir menú", whatsapp: "Contactar por WhatsApp" },
+  aria: { openMenu: "Abrir menú", closeMenu: "Cerrar menú", whatsapp: "Contactar por WhatsApp" },
   footer: { rights: "Todos los derechos reservados." },
   form: {
     title: "Escribime un mensaje",
@@ -241,8 +241,8 @@ describe("RF-11, RF-13: atributo de idioma y mensajes de WhatsApp", () => {
 // ---------- RF-10: las traducciones están completas ----------
 describe("RF-10: los tres idiomas tienen los mismos textos", () => {
   const es = flatten(UI_TEXT.es);
-  it("el español trae 29 textos más el atributo de idioma", () => {
-    assert.equal(Object.keys(es).length, 30);
+  it("el español trae 30 textos más el atributo de idioma", () => {
+    assert.equal(Object.keys(es).length, 31);
   });
   for (const language of ["en", "pt"]) {
     const other = flatten(UI_TEXT[language]);
