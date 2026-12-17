@@ -22,6 +22,8 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo qu
 
 ## Próximos pasos
 - Commit e3ae751 (master): arreglos menores — footer `pb-24` para que el WhatsApp flotante no tape el final, fixtures «Sobre mí/About me/Sobre mim», borrado icon.tsx, `autocomplete` en Contact. Verde: test:schema 833/0, typecheck 14/0, builds + check-dist (demo, min, max, price, stats). Sin escaneo gitleaks (aún no estaba en PATH).
-- Pendiente: ver en Chrome a 375 px (el flotante aún puede tapar a mitad de scroll, normal en botones flotantes); `lucide-react` quizá sin uso (decide la persona); `docs/design.md` vía `/design` si la persona quiere; push/remoto solo si lo pide.
+- Remoto: github.com/Pylar-Labs/template-portfolio (privado), `master` con tracking. Commit 58d69ed: quitado `lucide-react` (sin uso; components.json conserva `iconLibrary: lucide`). gitleaks 8.30.1 está en la carpeta de WinGet, no en PATH: 0 fugas.
+- Abierto: «recuadro blanco que aparece y se va al scrollear» (persona). Verifier no lo reprodujo (dev y preview, 1280/375). Candidatos: cabecera `bg-background/80 backdrop-blur-md` (index.astro:35) o fondo `bg-muted` casi blanco de imágenes lazy (ProductGrid.astro:59). Se preguntó a la persona cuál era; color = `/design`.
+- Pendiente: `docs/design.md` vía `/design` si la persona quiere.
 - guard.mjs bloquea `git add` y `git commit` en la misma llamada: separarlos.
 - La persona tiene `CONTEXT7_API_KEY` puesta y gitleaks instalándose (dic-2026).
