@@ -4,7 +4,7 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo qu
 ## Estado actual
 - Feature `odd/tasks/portfolio.md` HECHA (T1 clon, T2 contrato 1.0, T3 UI). test:schema 833/0, test:typecheck 14/0, build + check-dist OK con demo y todos los fixtures; revisada en Chrome a 375 y 1280 px.
 - Página: Hero (nombre, profesión, foto opcional, botón CV opcional) → Proyectos (#proyectos, ProductGrid) → Sobre mí (#sobre-mi) → Contacto (#contacto) + WhatsApp flotante.
-- Sin git todavía; sin Engram. Demo: Valeria Núñez (fotógrafa ficticia, placehold.co).
+- Git en `master`, primer commit ce1c5e9 (todo T1–T3); sin remoto. Sin Engram. Demo: Valeria Núñez (fotógrafa ficticia, placehold.co).
 
 ## Decisiones (y por qué)
 - Setup derivado de template-landing (mismo stack y comandos).
@@ -21,6 +21,7 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo qu
 - `test:schema` tiene un test de pares de ~37 s: no correrlo en paralelo con typecheck (falla por tiempo).
 
 ## Próximos pasos
-- Persona: revisar aspecto (capturas del verifier), decidir `git init` + commit.
+- Persona: revisar aspecto (capturas del verifier); remoto/push solo si lo pide. Instalar gitleaks (`winget install Gitleaks.Gitleaks`) para escanear secretos antes de commitear.
+- guard.mjs bloquea `git add` y `git commit` en la misma llamada: separarlos.
 - Bajos conocidos: el botón flotante de WhatsApp tapa a ratos un «Ver más» a 375 px; aviso de autocomplete del formulario (heredado); fixtures price/stats aún con «Quiénes somos»; `src/components/ui/icon.tsx` sin uso; no hay `docs/design.md`.
 - Pendientes manuales: `CONTEXT7_API_KEY`.

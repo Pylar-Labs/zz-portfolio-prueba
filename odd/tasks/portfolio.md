@@ -1,6 +1,6 @@
 # ODD portfolio
-Estado: hecho · Rama: — (sin git todavía) · Entrega: ask-on-risk
-Siguiente paso: la persona revisa capturas y decide git init/commit.
+Estado: hecho · Rama: master (commit ce1c5e9) · Entrega: ask-on-risk
+Siguiente paso: la persona revisa capturas; push/remoto solo si lo pide.
 
 ## Specs
 > Palabras exactas de la persona entre comillas.
@@ -36,4 +36,5 @@ Siguiente paso: la persona revisa capturas y decide git init/commit.
 - L9: T3 implementado (implementer). Evidencia: test:schema 833/0 (una ejecución en paralelo con typecheck falló por tiempo en un test de pares de 37 s; repetido solo, verde); test:typecheck 14/0; build + check-dist OK con demo y min/max es/en/pt; RED de check-dist observado quitando `noreferrer` de «Ver más» y `target` del CV (exit 1) y GREEN al restaurar. Textos fijos en primera persona (voseo), `message.product` con «proyecto», clave nueva `cv`. `too_few` eliminado + schema:export. Sin comprobar aún: UI en navegador y fixtures price/stats con el nuevo `OLD_FIXED_TEXTS`. Verifier en curso.
 - L10: Verifier: test:schema 833/0; build + check-dist OK con demo, min y los 9 fixtures price/stats («Quiénes somos» no falla: check-dist excluye los datos usados). Chrome 1280/375: orden, anclas, menú, sin scroll horizontal, Hero con foto y CV, Hero min sin foto ni CV, 3 «Ver más» + 3 «Consultar» con «proyecto», sin precio, velo en hover y foco, consola sin errores (solo aviso de autocomplete). Hallazgo: contraste del velo < 4.5:1 en fondos claros (mín. 4.31) → una tanda de corrección enviada al implementer. Bajos sin acción: el botón flotante de WhatsApp tapa a ratos un «Ver más» a 375; aviso de autocomplete del formulario (heredado de landing).
 - L11: Corrección de contraste: velo `bg-foreground/60` → `/65` (implementer: 4.84:1 sobre blanco, peor caso; antes 4.14). build exit 0 + check-dist sin problemas. Padre: clase `foreground\/65` presente en dist/_astro/*.css; cálculo propio ≈5:1. No se repitió la captura del velo en Chrome tras el cambio (solo opacidad).
+- L12: Persona pidió git init + primer commit («si»). Commit único ce1c5e9 en `master` (114 archivos) con T1–T3: el trabajo se hizo antes de existir git, no se pudo separar por unidad. Sin gitleaks instalado: sin escaneo de secretos (solo nombres de archivo). Sin push ni remoto.
 - L4: Sin Engram en esta sesión: el estado vive en este archivo + MEMORY.md.
