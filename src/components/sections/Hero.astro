@@ -1,0 +1,74 @@
+---
+import { siteConfig } from "@/content/site.config";
+import { buttonVariants } from "@/components/ui/button";
+
+const { hero, name, profession, tagline, cv, ui } = siteConfig;
+const hasImage = hero.image !== undefined;
+---
+
+<section
+  id="inicio"
+  class="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-primary/10 via-background to-accent/30"
+>
+  <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(var(--primary),0.15),transparent)]" />
+
+  <div
+    class:list={[
+      "container mx-auto max-w-6xl px-4 py-32 text-center",
+      hasImage && "grid items-center gap-12 lg:grid-cols-2 lg:text-left",
+    ]}
+  >
+    {hasImage && (
+      <img
+        src={hero.image}
+        alt={name}
+        class="order-first mx-auto aspect-square w-full max-w-xs rounded-3xl object-cover shadow-lg lg:order-last lg:max-w-md"
+      />
+    )}
+    <div>
+      <p class="mb-4 inline-block max-w-full rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary [overflow-wrap:anywhere]">
+        {profession}
+      </p>
+      <h1 class="mb-3 text-5xl font-extrabold leading-tight tracking-tight text-foreground [overflow-wrap:anywhere] md:text-6xl lg:text-7xl">
+        {name}
+      </h1>
+      <p class="mb-6 text-base text-muted-foreground [overflow-wrap:anywhere]">{tagline}</p>
+      <p class="mb-4 text-2xl font-semibold text-foreground [overflow-wrap:anywhere] md:text-3xl">
+        {hero.headline}
+      </p>
+      <p class:list={["mb-10 max-w-2xl text-lg text-muted-foreground md:text-xl", !hasImage && "mx-auto"]}>
+        {hero.subheadline}
+      </p>
+      <div class:list={["flex flex-col items-center gap-4 sm:flex-row sm:justify-center", hasImage && "lg:justify-start"]}>
+        <a href={hero.ctaPrimary.href} class={buttonVariants({ size: "lg" })}>
+          {hero.ctaPrimary.label}
+        </a>
+        {hero.ctaSecondary && (
+          <a
+            href={hero.ctaSecondary.href}
+            class={buttonVariants({ variant: "outline", size: "lg" })}
+          >
+            {hero.ctaSecondary.label}
+          </a>
+        )}
+        {cv && (
+          <a
+            href={cv}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={ui.cv.aria}
+            class={buttonVariants({ variant: "outline", size: "lg" })}
+          >
+            {ui.cv.label}
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce motion-reduce:animate-none">
+    <svg class="h-6 w-6 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </div>
+</section>

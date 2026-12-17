@@ -1,0 +1,113 @@
+{
+  "name": "Valeria Núñez",
+  "profession": "Fotógrafa de bodas y retratos",
+  "tagline": "Imágenes con luz natural y mucha calma",
+  "description": "Portfolio de Valeria Núñez, fotógrafa freelance de bodas, retratos y eventos. Mirá los proyectos y pedime una propuesta.",
+  "hero": {
+    "headline": "Fotografía que cuenta tu historia",
+    "image": "https://placehold.co/600x600/e8eaf6/283593?text=Valeria+N%C3%BA%C3%B1ez",
+    "subheadline": "Cubro bodas, retratos y eventos con una mirada cercana y natural. Estos son algunos de mis trabajos recientes.",
+    "ctaPrimary": {
+      "label": "Ver proyectos",
+      "href": "#proyectos"
+    },
+    "ctaSecondary": {
+      "label": "Contactame",
+      "href": "#contacto"
+    }
+  },
+  "about": {
+    "title": "Sobre mí",
+    "body": "Soy fotógrafa freelance y trabajo desde hace nueve años con parejas, familias y marcas pequeñas. Me gusta acompañar sin invadir y entregar imágenes que se sientan como ese día.",
+    "highlights": [
+      "Luz natural",
+      "Entrega en 15 días",
+      "Viajo a donde me necesites"
+    ],
+    "stats": [
+      {
+        "value": "+9",
+        "label": "años de experiencia"
+      },
+      {
+        "value": "120",
+        "label": "sesiones realizadas"
+      },
+      {
+        "value": "15",
+        "label": "días de entrega"
+      }
+    ]
+  },
+  "contact": {
+    "email": "hola@valerianunez.example",
+    "phone": "+54 9 11 5555-0123",
+    "address": "Buenos Aires, Argentina",
+    "whatsapp": "5491155550123"
+  },
+  "social": {
+    "instagram": "https://instagram.com/valerianunez.example"
+  },
+  "cv": "https://example.com/cv-valeria-nunez.pdf",
+  "products": [
+    {
+      "id": "boda-sierras",
+      "name": "Boda en las sierras",
+      "description": "Reportaje completo de una boda al aire libre. 600 fotos editadas.",
+      "image": "https://placehold.co/600x450/fce4ec/c62828?text=Boda+en+las+sierras",
+      "link": "https://example.com/proyectos/boda-sierras",
+      "category": "Bodas"
+    },
+    {
+      "id": "boda-ciudad",
+      "name": "Boda íntima en la ciudad",
+      "description": "Ceremonia civil y cena para 40 invitados.",
+      "image": "https://placehold.co/600x450/e8f5e9/2e7d32?text=Boda+%C3%ADntima+en+la+ciudad",
+      "category": "Bodas"
+    },
+    {
+      "id": "retratos-estudio",
+      "name": "Retratos de estudio",
+      "description": "Serie de retratos para actores y músicos.",
+      "image": "https://placehold.co/600x450/fff3e0/e65100?text=Retratos+de+estudio",
+      "link": "https://example.com/proyectos/retratos-estudio",
+      "category": "Retratos"
+    },
+    {
+      "id": "retratos-familia",
+      "name": "Sesión de familia",
+      "description": "Sesión al atardecer en el parque, con tres generaciones.",
+      "image": "https://placehold.co/600x450/fff8e1/f57f17?text=Sesi%C3%B3n+de+familia",
+      "category": "Retratos"
+    },
+    {
+      "id": "evento-marca",
+      "name": "Lanzamiento de marca",
+      "description": "Cobertura del evento de lanzamiento de una marca de ropa.",
+      "image": "https://placehold.co/600x450/e8eaf6/283593?text=Lanzamiento+de+marca",
+      "link": "https://example.com/proyectos/evento-marca",
+      "category": "Eventos"
+    },
+    {
+      "id": "evento-festival",
+      "name": "Festival de música",
+      "description": "Fotos de escenario y público durante dos jornadas.",
+      "image": "https://placehold.co/600x450/ede7f6/4527a0?text=Festival+de+m%C3%BAsica",
+      "category": "Eventos"
+    }
+  ],
+  "productGridConfig": {
+    "showPrice": false,
+    "groupByCategory": false
+  },
+  "sections": {
+    "products": {
+      "title": "Proyectos",
+      "subtitle": "Una selección de mis trabajos recientes"
+    },
+    "contact": {
+      "title": "Contacto",
+      "subtitle": "Contame qué tenés en mente y te respondo en el día."
+    }
+  }
+}

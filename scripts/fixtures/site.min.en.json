@@ -1,0 +1,23 @@
+{
+  "language": "en",
+  "name": "Estudio Aurora",
+  "profession": "Diseñadora de identidad",
+  "tagline": "Diseño que se nota",
+  "description": "Estudio de diseño para pequeños negocios que quieren verse bien.",
+  "hero": {
+    "headline": "Tu negocio, mejor presentado",
+    "subheadline": "Diseñamos identidad y materiales para que tus clientes te recuerden.",
+    "ctaPrimary": {
+      "label": "Hablemos",
+      "href": "#contacto"
+    }
+  },
+  "about": {
+    "title": "Sobre mí",
+    "body": "Soy diseñadora freelance y me gusta ayudar a pequeños negocios a crecer con un diseño cuidado."
+  },
+  "contact": {
+    "whatsapp": "5491112345678",
+    "email": "hola@estudioaurora.com"
+  }
+}
