@@ -1,6 +1,7 @@
 # ODD mejora-diseno
-Estado: hecha salvo decisiones (todas las T# [x], sin commitear) · Rama: feature/mejora-diseno · Entrega: ask-on-risk
-Siguiente paso: la persona decide `tagline` (propuesta: `<title>` «Nombre · eslogan»), etiqueta «Cerrar menú» y commits; pregunta abierta: qué hacer con `tagline` (ya no se muestra); T2 espera la decisión de carga de fuentes (A archivos en repo / B Fontsource / C Google Fonts).
+Estado: HECHA y commiteada (sin push) · Rama: feature/mejora-diseno · Entrega: ask-on-risk
+Commits: 0ebfe71 (T1 + tokens de fuente/escala en theme.css) · 05448df (T3 + fix S9) · 3981f6a (T2) · 2c7421a (T4–T7, T2b, `<title>` con eslogan, «Cerrar menú») · d535cad (docs).
+Siguiente paso: la persona decide push/PR/merge. Sin probar en Chrome: cambio de aria-label del menú; pregunta abierta: qué hacer con `tagline` (ya no se muestra); T2 espera la decisión de carga de fuentes (A archivos en repo / B Fontsource / C Google Fonts).
 
 ## Specs
 > Dirección A «Galería limpia», definida en `docs/design.md`. Solo el QUÉ.
