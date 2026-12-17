@@ -28,6 +28,7 @@ const waLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(fill
               </label>
               <input
                 id="nombre"
+                autocomplete="name"
                 type="text"
                 placeholder={ui.form.namePlaceholder}
                 class="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
@@ -39,6 +40,7 @@ const waLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(fill
               </label>
               <input
                 id="email"
+                autocomplete="email"
                 type="email"
                 placeholder={ui.form.emailPlaceholder}
                 class="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
@@ -51,6 +53,7 @@ const waLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(fill
             </label>
             <input
               id="asunto"
+              autocomplete="off"
               type="text"
               placeholder={ui.form.subjectPlaceholder}
               class="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
@@ -62,6 +65,7 @@ const waLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(fill
             </label>
             <textarea
               id="mensaje"
+              autocomplete="off"
               rows={5}
               placeholder={ui.form.messagePlaceholder}
               class="w-full resize-none rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"

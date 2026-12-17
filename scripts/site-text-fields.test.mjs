@@ -1,4 +1,4 @@
-// Tests de los campos de texto del contrato 2.1 (spec 003): cifras de "Quiénes somos" y
+// Tests de los campos de texto del contrato 2.1 (spec 003): cifras de "Sobre mí" y
 // títulos y subtítulos de sección.
 // Ejecutar: node --test scripts/site-text-fields.test.mjs   (o: npm run test:schema)
 import { describe, it } from "node:test";
@@ -46,7 +46,7 @@ const SECTIONS = ["products", "contact"];
 const NEUTRAL_TITLES = { products: "Proyectos", contact: "Contacto" };
 
 // ---------- RF-1: de 0 a 3 cifras ----------
-describe("RF-1: cifras de 'Quiénes somos' (0 a 3)", () => {
+describe("RF-1: cifras de 'Sobre mí' (0 a 3)", () => {
   const stat = (i) => ({ value: `+${i}`, label: `Etiqueta ${i}` });
   for (const n of [0, 1, 2, 3]) {
     it(`${n} cifra(s) → datos válidos`, () => {
