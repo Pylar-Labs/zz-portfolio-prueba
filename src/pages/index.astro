@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { siteConfig } from "@/content/site.config";
+import { buildSeo } from "@/content/seo";
 import Hero from "@/components/sections/Hero.astro";
 import About from "@/components/sections/About.astro";
 import ProductGrid from "@/components/sections/ProductGrid.astro";
@@ -8,6 +9,7 @@ import Contact from "@/components/sections/Contact.astro";
 import WhatsAppFloat from "@/components/sections/WhatsAppFloat.astro";
 
 const { name, tagline, social, products, ui } = siteConfig;
+const seo = buildSeo(siteConfig, Astro.site, Astro.url.pathname);
 
 // El menú solo enlaza a las secciones que existen con estos datos. Los textos salen del idioma de la web.
 const navLinks = [
@@ -29,6 +31,9 @@ const navLinks = [
     <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-sans-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-grotesque-latin.woff2" crossorigin />
     <title>{name} · {tagline}</title>
+    {seo.canonical && <link rel="canonical" href={seo.canonical} />}
+    {seo.meta.map((attrs) => <meta {...attrs} />)}
+    <script is:inline type="application/ld+json" set:html={seo.jsonLd} />
   </head>
 
   <body class="bg-background text-foreground antialiased">

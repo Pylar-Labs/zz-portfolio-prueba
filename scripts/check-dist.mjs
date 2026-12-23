@@ -11,7 +11,7 @@
 //   6. Los botones de la galería («Ver más» externos con target/rel seguros, WhatsApp para el resto) y el enlace al CV (solo con `cv`).
 // Los datos se leen de SITE_DATA o, si no existe, de src/content/site.data.json.
 // Salida del proceso: 0 = sin problemas · 1 = hay problemas · 2 = no se pudo leer algún archivo.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -211,6 +211,29 @@ if (data.cv) {
   for (const tag of mine) if (!safeBlank(tag)) problems.push(`El enlace al CV no lleva target="_blank" con rel="noopener noreferrer": ${tag.slice(0, 100)}`);
 } else if (cvTags.length > 0) {
   problems.push("Sin cv en los datos, la web muestra un enlace al CV.");
+}
+
+// 7) SEO mínimo del inicio: que borrar las etiquetas del .astro no pase en silencio.
+if (!/<meta\b[^>]*\sproperty="og:title"/.test(html)) problems.push("El inicio no tiene og:title.");
+const jsonLdTypes = [...html.matchAll(/<script\b[^>]*\stype="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => {
+  try {
+    return JSON.parse(m[1])["@type"];
+  } catch {
+    return undefined;
+  }
+});
+if (!jsonLdTypes.includes("Person")) problems.push('El inicio no tiene un JSON-LD legible con @type "Person".');
+for (const file of ["robots.txt", "sitemap.xml"]) {
+  if (!existsSync(resolve(root, "dist", file))) problems.push(`Falta dist/${file}.`);
+}
+const robotsPath = resolve(root, "dist/robots.txt");
+const sitemapUrl = existsSync(robotsPath) ? /^Sitemap:\s*(\S+)/m.exec(read(robotsPath, ""))?.[1] : undefined;
+if (sitemapUrl) {
+  const link = /<link\b[^>]*\srel="canonical"[^>]*>/.exec(html)?.[0] ?? "";
+  const canonical = /\shref="([^"]*)"/.exec(link)?.[1] ?? "";
+  if (!URL.canParse(canonical) || new URL(canonical).origin !== new URL(sitemapUrl).origin) {
+    problems.push(`robots.txt enlaza ${sitemapUrl} y el canonical del inicio es "${canonical}": deben tener el mismo dominio.`);
+  }
 }
 
 if (problems.length > 0) {
