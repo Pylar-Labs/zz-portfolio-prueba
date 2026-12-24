@@ -236,6 +236,22 @@ if (sitemapUrl) {
   }
 }
 
+// 8) Analítica y cookies (S6, S8). Sin `analytics` no queda rastro; con ella hay aviso y nada de Google ni de
+// Meta en una etiqueta que el navegador cargue solo (solo el script, tras aceptar).
+const THIRD_PARTY = /googletagmanager\.com|google-analytics\.com|connect\.facebook\.net|facebook\.com\/tr\b/;
+const hasBanner = /<[^>]+\sdata-cookie-consent[\s=>]/.test(html);
+if (data.analytics?.ga4Id || data.analytics?.metaPixelId) {
+  if (!hasBanner) problems.push("Con analytics en los datos, falta el aviso de cookies.");
+  if (!/<button\b[^>]*\sdata-cookie-preferences\b/.test(html)) problems.push("Con analytics en los datos, falta el botón de preferencias de cookies del pie.");
+  const autoLoaded = [
+    ...[...html.matchAll(/<(?:script|img|iframe|link)\b[^>]*>/g)].map((m) => m[0]),
+    ...[...html.matchAll(/<noscript\b[\s\S]*?<\/noscript>/g)].map((m) => m[0]),
+  ].filter((tag) => THIRD_PARTY.test(tag));
+  for (const tag of autoLoaded) problems.push(`Se pide algo a Google o Meta antes de aceptar: ${tag.slice(0, 100)}`);
+} else if (hasBanner || THIRD_PARTY.test(html) || html.includes("cookie-consent")) {
+  problems.push("Sin analytics en los datos, la web tiene rastro de analítica o del aviso de cookies.");
+}
+
 if (problems.length > 0) {
   console.log(`dist/index.html: ${problems.length} problema(s):`);
   for (const p of problems) console.log(`  - ${p}`);
