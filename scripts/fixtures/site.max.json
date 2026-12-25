@@ -563,6 +563,10 @@
       "category": "Categoría 12"
     }
   ],
+  "analytics": {
+    "ga4Id": "G-ABCDEFGHIJ0123456789",
+    "metaPixelId": "12345678901234567890"
+  },
   "productGridConfig": {
     "showPrice": true,
     "ctaLabel": "Consulta ñandú café Consulta ñandú caféo",

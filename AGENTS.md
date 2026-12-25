@@ -25,7 +25,7 @@ Template de portfolio de Pylar Labs, clon de template-landing, para freelancers,
 ## Reglas de dominio / trampas conocidas
 - La adaptación a portfolio está en curso (odd/tasks/portfolio.md): las reglas sobre servicios, testimonios y catálogo se revisarán allí.
 - Datos del cliente solo en `src/content/site.data.json`. `site.config.ts` solo carga, valida y completa valores por defecto. Otro archivo de datos: variable `SITE_DATA`.
-- El contrato vive en `src/content/site.schema.ts` (contrato propio del portfolio, versión 1.0, derivado del 2.3 de landing: sin `services` ni `testimonials`; con `profession`, `hero.image`, `cv` y `products[].link`). Cambiar su forma = preguntar, subir la versión, anotarlo en `CHANGELOG` y ejecutar `npm run schema:export`. `docs/site-schema.md` y `docs/site.schema.json` son generados: no se editan a mano (siempre LF, `.gitattributes`).
+- El contrato vive en `src/content/site.schema.ts` (contrato propio del portfolio, versión 1.1, derivado del 2.3 de landing: sin `services` ni `testimonials`; con `profession`, `hero.image`, `cv` y `products[].link`). Cambiar su forma = preguntar, subir la versión, anotarlo en `CHANGELOG` y ejecutar `npm run schema:export`. `docs/site-schema.md` y `docs/site.schema.json` son generados: no se editan a mano (siempre LF, `.gitattributes`).
 - Datos inválidos: se rechazan con la lista completa de errores; no se corrigen ni recortan solos. Un campo no previsto también se rechaza.
 - Los scripts de Node importan `site.schema.ts` quitando los tipos: solo `import type`, extensiones `.ts` en rutas relativas, sin `enum` ni alias `@/`.
 - Paleta solo en `src/styles/theme.css` (`@theme inline`). No existe `tailwind.config.js`; no crearlo.
